@@ -2,6 +2,8 @@
 
 The guest has no on-call console or interactive repair mode. The controller observes a small set of authenticated signals, stops unsafe work and rebuilds from an approved image. Operators use external systems for policy, incident review and support.
 
+Follow the [qualification plan](QUALIFICATION.md) for profile-specific operating trials, fault positions, comparison rules and the evidence needed after a component changes.
+
 ## Lifecycle and health
 
 | Phase | Entry and expected signal | Failure response |

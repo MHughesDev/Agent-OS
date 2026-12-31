@@ -33,6 +33,8 @@ A profile may explicitly restrict network, installation, native compilation or d
 
 A fictional invoicing application includes a browser, HTTP service, queue worker and database. The plan expects exactly one invoice and one queued notification after a duplicate submission. All parties use synthetic identities. The notification destination is a run-local test sink.
 
+The [offline verification plan](OFFLINE_JOURNEY.md) fixes the application identities, eight required assertions, interruption boundary, healthy and defective variants, evidence owners and replay rules. The full trial needs a separately admitted service profile. A smaller run can demonstrate an individual step only within its declared scope.
+
 1. Mount the approved source and offline dependencies, build the application and record the output digest.
 2. Start the database and queue, apply migrations and seed a fixed account. Verify readiness by reading the fixture through the service.
 3. Launch the browser against a private virtual display. Submit the invoice twice using the same test business key. Interrupt the worker after it records completion but before acknowledgement.

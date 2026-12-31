@@ -2,6 +2,8 @@
 
 All cases below are planned. None has been executed. This is a verification specification for future contributors, distinct from a certification or a security guarantee.
 
+Use [the qualification plan](QUALIFICATION.md) to select a profile and collect evidence per package. The [controller scenarios](CONTROLLER_CONTRACT.md), [image comparisons](IMAGE_BUILD.md), [environment cases](ENVIRONMENTS.md), [offline journey](OFFLINE_JOURNEY.md) and [observation trials](OBSERVATION_TRIALS.md) refine these cases. They add no new case IDs or claims of support.
+
 ## Evidence levels
 
 - **Contract review** checks vocabulary, authority, policy, state transitions and expected outcomes in documents.

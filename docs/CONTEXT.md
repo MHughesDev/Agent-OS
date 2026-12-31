@@ -26,7 +26,7 @@ For the [duplicate invoice scenario](TESTING.md), the first observation might oc
 | Limits | 1,840 log lines omitted, 2 sensitive fields withheld, 1 detailed read available |
 | Disposal | Pending confirmation |
 
-The observation is computed from typed assertions. The absence of a full log is explicit. A later evidence read can reveal the relevant six events without resending startup messages. A client must still reconcile disposal.
+The observation is computed from [eight typed assertions](OFFLINE_JOURNEY.md#4-evaluate-eight-required-assertions). The absence of a full log is explicit. A later evidence read can reveal the [six relevant events](OFFLINE_JOURNEY.md#six-event-diagnostic-page) without resending startup messages. A client must still reconcile disposal.
 
 ## Compression rules
 
@@ -47,6 +47,8 @@ Proposed first defaults are a 2 KiB outcome target, a 4 KiB diagnostic page and 
 Retain no model transcript in a guest cache. A consumer-side cache must key on isolation scope, actor and grant, policy, source digest, operation-card version, projection and revision. Invalidate on permission change, lease loss, deletion or source mutation. Cache hits must undergo the same access check as fresh reads.
 
 ## Measurement plan
+
+The [observation trials](OBSERVATION_TRIALS.md) define the card content, projection and delta rules, a proposed 120-task corpus, paired comparison, uncertainty requirements and claim boundaries for CTX-01–03. Separate offline decisions from any independently authorized model evaluation.
 
 Compare two treatments on the same fixed corpus. The baseline receives complete permitted logs and full operation cards within the same overall model budget. The candidate receives compact observations and selective reads. Hold fixture, task, provider version, tokenizer, serialization, model settings, tool permissions and evaluation rubric fixed. Use deterministic offline replay first. A real model evaluation is a separate authorized activity.
 

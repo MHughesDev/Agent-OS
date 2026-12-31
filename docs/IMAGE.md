@@ -2,6 +2,8 @@
 
 A consumer selects an operating system. A controller boots a disk in a virtual machine. That disk contains the Linux kernel, early boot environment, verified root filesystem, init, policy evaluator, supervisor, container runtime and evidence collector. Workload containers arrive separately. They cannot replace the OS or provide its initial trust.
 
+The [independent build comparison](IMAGE_BUILD.md) specifies the pinned inputs, unsigned checkpoints, final assembly using the same reviewed signed boot artifact, repeat-boot observations and negative controls for IMG-01–04. A matching build and a qualified launch are separate release requirements.
+
 ## Release unit
 
 The proposed first target is `agent-os` on `x86_64` with UEFI, virtual block devices, a reliable random source, monotonic time, CPU and memory limits, and a private virtual serial or virtual socket channel. No display, physical accelerator, nested virtualization or public network is required. Each supported combination needs its own [compatibility row](PORTABILITY.md).

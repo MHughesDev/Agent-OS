@@ -31,6 +31,10 @@ An orchestrator can supply the chat, model routing, business permissions and run
 | Verify a proposed release | [Conformance](docs/CONFORMANCE.md) | Test cases and independent evidence requirements |
 | Change these documents | [Contributor guide](AGENTS.md) | Scope, change discipline and verification |
 
+## Detailed design and trial guides
+
+Start with [image assembly and independent comparison](docs/IMAGE_BUILD.md) and [the controller contract](docs/CONTROLLER_CONTRACT.md). Use [environments and device limits](docs/ENVIRONMENTS.md) to choose a workload size. Follow the [offline duplicate submission](docs/OFFLINE_JOURNEY.md) from two requests to one expected notification, then [measure evidence quality and context cost](docs/OBSERVATION_TRIALS.md). The [qualification plan](docs/QUALIFICATION.md) ties all 12 packages to the 31 planned cases and identifies the claims a result can support.
+
 ## First target
 
 One x86_64 Linux VM, one agent lease, one run, one offline project and a clean shutdown. The proof must include a successful test, a known failure, a lost reply, revoked access and evidence of disposal. A passing synthetic demonstration cannot establish that a real host, model service or hardware device works.
