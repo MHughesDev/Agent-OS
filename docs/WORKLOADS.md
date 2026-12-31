@@ -2,6 +2,8 @@
 
 The workload manager gives an agent reproducible environments for arbitrary project code within explicit capabilities. System updates, workload dependencies and project files have different trust and lifetime rules. Keep them separate.
 
+The [environment specification](ENVIRONMENTS.md) defines how a future supervisor selects an exact profile, resolves compiled and interpreted dependencies, publishes an immutable view, supervises service restarts and verifies hardware use. It includes refusal and recovery checks for PKG-01–02, ISO-01–03 and DEV-01–02.
+
 ## Three package layers
 
 | Layer | Owner and inputs | Mutation and recovery |
@@ -39,6 +41,8 @@ Use [cgroup v2](https://docs.kernel.org/admin-guide/cgroup-v2.html) plus filesys
 | Hardware | Virtual CPU, bounded virtual block storage and workload-safe virtual devices. No physical passthrough |
 
 Admission reserves peak concurrent demand plus control headroom. The scheduler checks sum of reservations before launching parallel steps. Meter CPU time, peak memory, writable bytes, I/O, task count, wall time, network and accelerator time separately. On exhaustion, stop the affected group and dependent steps, preserve a bounded diagnostic, release reservations and report the limiting resource. Continue to process revocation even when the workload is saturated.
+
+Count resident services against the step ceiling until their process groups exit. The [full browser and queue trial](OFFLINE_JOURNEY.md#2-admit-an-environment-that-can-actually-run-it) needs eight available steps in a separately admitted profile. Keep the small profile for bounded jobs that fit its four slots.
 
 ### Files and networking
 

@@ -61,6 +61,10 @@ For ceilings use the smallest value. For required assurance use the strongest re
 
 **Example.** A host with 8 CPUs permits 4 for the binding. The run asks for 2 and requires a GPU. If no eligible GPU is present, reject the run before staging project files. A separately authorized CPU-only profile may run later. Its result cannot be reported as hardware validation.
 
+## Selecting a test environment
+
+Preserve the [small offline environment](ENVIRONMENTS.md) for constrained work. The [full reference journey](OFFLINE_JOURNEY.md) needs a separately selected profile because its concurrent services, browser, independent checker and coordinator exceed the four-step limit. Serializing those roles would remove the concurrency being tested. Raising every guest’s default would reserve unused resources. Instead, advertise the larger option independently and refuse it before staging input on smaller hosts. Qualify both using the [controller](CONTROLLER_CONTRACT.md) and [operating trials](QUALIFICATION.md). Withdraw either profile independently without rewriting prior receipts.
+
 ## Compatibility and change
 
 Version the disk release, guest protocol, profile schema and evidence format independently. A change to lease semantics, privilege, required fields, result interpretation or defaults that expands access requires a new protocol major or a negotiated new profile with explicit admission. A capability absent from the negotiated set is unavailable. For migration, publish the compatibility matrix first, qualify the controller against both generations, canary the new digest and retire the old one only after draining in-flight runs. Roll back by selecting an allowed earlier release for new machines. Revoked images stay revoked.

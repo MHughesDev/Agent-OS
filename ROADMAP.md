@@ -23,6 +23,19 @@ Start with a single independently bootable guest and one meaningful offline test
 
 An optional hardware profile never blocks the CPU-only reference release if that hardware is absent from its claims and safely refused. A token-saving claim requires its own evidence. If savings are unproven, publish the measured limits and withhold the claim. Never waive a false-success, data leak, isolation, stale-authority or disposal failure to reach a milestone.
 
+## Design packages and review order
+
+Read the [qualification steps](docs/QUALIFICATION.md#acceptance-by-package) alongside the prerequisites above. The following reviews refine existing packages. They leave every implementation gate open.
+
+| Review | Required decision before an implementation proposal |
+| --- | --- |
+| [Release inputs](docs/IMAGE_BUILD.md) | Pin independent builder inputs, comparison scope, provenance, withdrawal and permitted differences |
+| [Controller contract](docs/CONTROLLER_CONTRACT.md) | Resolve negotiation, coverage of semantic identity, authority loss, delivery uncertainty and independent shutdown |
+| [Execution profiles](docs/ENVIRONMENTS.md) | Separate package resolution from preparation and define what services, files and devices may share |
+| [Integrated journey](docs/OFFLINE_JOURNEY.md) | Qualify a separate eight-step profile for the complete test. Keep the four-step profile for small tasks. A missing mandatory assertion cannot produce a pass |
+| [Observation trials](docs/OBSERVATION_TRIALS.md) | Preserve correct outcomes, omissions and access limits before claiming savings for the measured population |
+| [Independent qualification](docs/QUALIFICATION.md) | Check each profile, failure and recovery with separately observable evidence. Publish limitations with each claim |
+
 ## Milestone demonstrations
 
 These demonstrations group several work packages. Their numbers indicate presentation order and are independent of the AOS package identifiers.

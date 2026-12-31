@@ -4,6 +4,8 @@ The protocol describes the private connection between one machine controller and
 
 **Status.** Proposed protocol family, pending wire fixtures and interoperability trials. Names and examples here define semantics only.
 
+The [controller contract](CONTROLLER_CONTRACT.md) specifies the proposed negotiation order, validation boundaries, replay examples, loss handling and independent evidence needed for a first interoperable profile.
+
 ## Channel and negotiation
 
 Use a dedicated reliable byte stream over a virtual socket or private virtual serial transport. The guest initiates a mutually authenticated TLS 1.3 session to the provisioned controller identity. Disable early data. Host routing identifiers, port numbers and connection origin alone convey no trust. The [boot profile](IMAGE.md) provisions the launch binding and short-lived credentials.
